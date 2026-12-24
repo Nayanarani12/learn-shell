@@ -20,7 +20,7 @@ echo "All fruits : ${FRUITS[@]}"
 
 name="nayana rani"
 
-echo "${NAME}Nayana"
+echo "${name}Nayana"
 
 
 
