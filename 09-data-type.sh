@@ -16,7 +16,8 @@ echo "Count is: $COUNT"
 
 FRUITS=("APPLE" "BANANA" "KIWI") #this is called as array
 
-echo "All fruits: $FRUITS[@]"
+echo "All fruits: ${FRUITS[@]}"
+
 
 
 
