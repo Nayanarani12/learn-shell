@@ -9,7 +9,7 @@ echo "$(($var1-$var2))"
 echo "$(($var1*$var2))"
 
 declare -i COUNT=5 #I am declaring as integer
-COUNT=COUNT+1
+COUNT=COUNT+5
 
 echo "Count is: $COUNT"
 
