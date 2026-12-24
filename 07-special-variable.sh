@@ -1,6 +1,7 @@
 #!/bin/bash
 
 echo "All args passed to the script: $@"
+echo "All args passed to the script as word: $*"
 echo "Number of args passed to the script: $#"
 echo "First variable passed: $1"
 echo "Script name: $0"
@@ -12,6 +13,7 @@ echo "PID of the current script: $$"
 sleep 10 &
 echo "PID of the command running in background now: $!"
 wait $! #script waits until $! command complete
+
 echo "line number: $LINENO"
 echo "previous command exit status: $?"
 echo "Total time executed for this script: $SECONDS"
