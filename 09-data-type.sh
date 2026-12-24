@@ -18,6 +18,11 @@ FRUITS=("APPLE" "BANANA" "KIWI") #this is called as array
 
 echo "All fruits : ${FRUITS[@]}"
 
+name="nayana rani"
+
+echo "${NAME}Nayana"
+
+
 
 
 
