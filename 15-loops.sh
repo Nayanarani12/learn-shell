@@ -23,7 +23,13 @@ validate(){
 
 for package in $@
 do
- echo "Going to install: ${package}"
+ dnf list installed $package
+  if [ $1 -ne 0]; then
+  echo "Going to install: ${package}"
  dnf install $package -y &>> $logs_file
  validate $? "installing ${package}"
+else
+   echo "${package} already installed...skipping"
+fi
+
 done
