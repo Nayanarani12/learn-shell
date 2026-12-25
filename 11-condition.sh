@@ -7,4 +7,26 @@ if [ $user_id -ne 0 ]; then
   exit 1
 fi
 
+
+validate(){
+  if [ $1 -ne 0]; then
+     echo " ${2}..failed"
+     exit 1
+  else
+     echo " ${2}..success"
+  fi
+}
+
+echo "procceding.."
 dnf install nginx -y
+validate $? "nginx installation"
+
+
+dnf install mysql -y
+
+validate $? "mysql installation"
+  
+  echo "still proceeded.."
+  
+
+
