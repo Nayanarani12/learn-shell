@@ -9,19 +9,19 @@ G="\e[32m"
 Y="\e[33m"
 N="\e[0m"
 if [ $user_id -ne 0 ]; then
-  echo "please run this script with sudo access"
+  echo -e "please run this script with sudo access"
   exit 1
 fi
  mkdir -p $logs_folder
  
-  echo "script start execution at $(date +"%F %T")"
+  echo -e "script start execution at $(date +"%F %T")"
 
 validate(){
  if [ $1 -ne 0]; then
-     echo " ${2}..${R}failed${N}" | tee -a $logs_file
+     echo -e " ${2}..${R}failed${N}" | tee -a $logs_file
      exit 1
  else
-     echo " ${2}..${G}success${N}" | tee -a $logs_file
+     echo -e " ${2}..${G}success${N}" | tee -a $logs_file
  fi
 }
 
@@ -29,11 +29,11 @@ for package in $@
 do
  dnf list installed $package
   if [ $1 -ne 0]; then
-  echo "Going to install: ${package}"
+  echo -e "Going to install: ${package}"
  dnf install $package -y &>> $logs_file
  validate $? "installing ${package}"
 else
-   echo "${package} already installed...${Y}skipping${N}"
+   echo -e "${package} already installed...${Y}skipping${N}"
 fi
 
 done
