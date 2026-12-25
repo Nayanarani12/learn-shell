@@ -10,23 +10,24 @@ if [ $user_id -ne 0 ]; then
   exit 1
 fi
  mkdir -p $logs_folder
-
+ 
+  echo "script start execution at $(date +"%F %T")"
 validate(){
   if [ $1 -ne 0]; then
-     echo " ${2}..failed"
+     echo " ${2}..failed" | tee -a $logs_file
      exit 1
   else
-     echo " ${2}..success"
+     echo " ${2}..success" | tee -a $logs_file
   fi
 }
 
 echo "procceding.."
-dnf install nginx -y
+dnf install nginx -y &>> $logs_file
 validate $? "nginx installation"
 
 
-dnf install mysql -y
+dnf install mysql -y &>> $logs_file
 
 validate $? "mysql installation"
   
-  
+  echo "script execution completed at $(date +"%F %T")"
